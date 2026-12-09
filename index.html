@@ -78,6 +78,15 @@ figcaption b { color: var(--red); font-weight: 600; }
 .leaflet-control-attribution a { display: inline-block; min-height: 24px; padding: 4px 2px; line-height: 16px; }
 .leaflet-control-attribution { line-height: 24px; }
 .radarnow { margin-top: 10px; font-size: 14px; color: #d9d3c6; }
+
+/* v2 bottom agent block: two equal cards, side by side */
+.agents { max-width: 860px; margin: 0 auto; padding: 8px 22px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.agents .agent { border: 1px solid rgba(196,165,116,.45); border-radius: 4px; padding: 18px 12px; text-align: center; }
+.agents .agent .an, .agents .agent .ap { display: block; font-family: "Libre Baskerville", serif; font-size: clamp(18px, 4.6vw, 26px); line-height: 1.25; font-weight: 400; color: #f6f3ec; }
+.agents .agent .at { display: block; margin-top: 6px; font-size: clamp(13px, 3.2vw, 16px); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.agents .agent .ap { margin-top: 12px; text-decoration: none; padding: 4px 0; }
+.agents-foot { max-width: 860px; margin: 0 auto; padding: 16px 22px 28px; text-align: center; font-size: 14px; color: #d9d3c6; }
+.agents-foot p { font-size: 14px; margin: 0 0 4px; }
 </style>
 </head>
 <body>
@@ -91,7 +100,6 @@ figcaption b { color: var(--red); font-weight: 600; }
     <p class="kicker">Mount Bethel · Delaware River · 18343</p>
     <h1>The river is the buy.<br>The finish is yours.</h1>
     <p class="price">$449,900</p>
-    <p class="sub">151 feet of Delaware River frontage on 2.62 acres. A builder's project on the Delaware, sold as-is.</p>
   </div>
 </header>
 
@@ -109,18 +117,16 @@ figcaption b { color: var(--red); font-weight: 600; }
 <section>
   <p class="kicker">The river</p>
   <h2>151 feet of Delaware River frontage on 2.62 acres.</h2>
-  <p>4192 River Road sits on 151 feet of Delaware River frontage and 2.62 acres in Upper Mount Bethel Township, Pennsylvania. Across the Delaware: New Jersey. Wave whenever you like.</p>
+  <p>4192 River Road sits on that frontage in Upper Mount Bethel Township. Across the water is New Jersey. Wave whenever you like.</p>
   <figure><div class="ph" style="aspect-ratio:3 / 2"><div><b>Photo slot</b><br>The Delaware from the bank (listing photo set, PMAR)<br><span class="phnote">Photo rights pending Yarrow's written OK</span></div></div></figure>
 </section>
 
 <div class="darkwrap">
 <section>
   <p class="kicker">The house</p>
-  <h2>A builder's project on the Delaware.</h2>
-  <p>The house is a builder's project, sold as-is, mid-renovation. The listing describes it as opened up and expanded, with dramatic vaulted spaces, oversized window openings and a flexible layout. Existing plans and renderings are available, per the listing.</p>
-  <p>It is approx. 2,800 sq ft (per plans), with 3 bedrooms and 2 baths. No HOA. Annual taxes are $3,267. Bangor Area schools.</p>
-  <p>Unlike a finished home, the choices here are still open. Pick the finishes. Make it yours.</p>
-  <p><b>Call Yarrow.</b></p>
+  <h2>A builder's project, sold as-is, mid-renovation.</h2>
+  <p>Opened up, expanded, vaulted spaces, oversized openings, flexible layout. Existing plans and renderings are available. Approx. 2,800 sq ft (per plans). 3 bedrooms, 2 baths. No HOA. Taxes $3,267 (2026). Bangor Area schools.</p>
+  <p>Sold as-is during renovation. A certificate of occupancy is required before anyone moves in. The choices are still open. Pick the finishes. Make it yours.</p>
   <div class="duo">
     <figure><div class="ph" style="aspect-ratio:3 / 2"><div><b>Photo slot</b><br>Exterior, mid-renovation (listing photo set, PMAR)<br><span class="phnote">Photo rights pending Yarrow's written OK</span></div></div></figure>
     <figure><div class="ph" style="aspect-ratio:3 / 4"><div><b>Photo slot</b><br>Opened-up interior, big window openings (listing photo set, PMAR)<br><span class="phnote">Photo rights pending Yarrow's written OK</span></div></div></figure>
@@ -202,12 +208,32 @@ figcaption b { color: var(--red); font-weight: 600; }
 <section class="cta">
   <p class="kicker">Private showing</p>
   <h2>Stand on the bank. Then decide what the house becomes.</h2>
-  <p>Yarrow A. Wilkins, Broker/Owner, RE/MAX Crossroads. 815 Seven Bridge Road, East Stroudsburg, PA 18301. Office line.</p>
-  <a class="call" href="tel:5704248850">Call Yarrow · 570-424-8850</a>
+  <a class="call" href="tel:5704248850">Call the office. 570-424-8850</a>
 </section>
 </div>
 
-<p class="note"><b>DRAFTED / PRIVATE SPEC PREVIEW. Not for distribution.</b> Concept page only, not an official brokerage campaign and not approved by the listing broker. Listing courtesy of RE/MAX Crossroads. 4192 River Road, Mount Bethel, PA 18343 · Upper Mount Bethel Township · Northampton County · MLS PM-142461. Listed by Yarrow A. Wilkins, Broker/Owner, RE/MAX Crossroads, 815 Seven Bridge Road, East Stroudsburg, PA 18301. Office 570-424-8850. No listing photos are used on this draft; photo rights pending Yarrow's written OK. Listing photos and the plans remain with the listing office. Price and status as of December 9, 2026. Equal Housing Opportunity.</p>
+<div class="darkwrap">
+<div class="agents" aria-label="Listing agents">
+  <div class="agent">
+    <span class="an">Yarrow A. Wilkins</span>
+    <span class="at">Broker / Owner</span>
+    <span class="at">RE/MAX Crossroads</span>
+    <a class="ap" href="tel:5704248850">570-424-8850</a>
+  </div>
+  <div class="agent">
+    <span class="an">Tara Tall</span>
+    <span class="at">Associate</span>
+    <span class="at">RE/MAX Crossroads</span>
+    <a class="ap" href="tel:6319616247">631-961-6247</a>
+  </div>
+</div>
+<div class="agents-foot">
+  <p>RE/MAX Crossroads · 815 Seven Bridge Rd, East Stroudsburg, PA 18301</p>
+  <p>Equal Housing Opportunity</p>
+</div>
+</div>
+
+<p class="note"><b>DRAFTED / PRIVATE SPEC PREVIEW. Not for distribution.</b> Concept page only, not an official brokerage campaign and not approved by the listing broker. Listing courtesy of RE/MAX Crossroads. 4192 River Road, Mount Bethel, PA 18343 · Upper Mount Bethel Township · Northampton County · MLS PM-142461. No listing photos are used on this draft; photo rights pending Yarrow's written OK. Listing photos and the plans remain with the listing office. Price and status as of December 9, 2026. Equal Housing Opportunity.</p>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
