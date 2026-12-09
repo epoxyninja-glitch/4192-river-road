@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101612'/%3E%3Cpath d='M0 22c6-4 10 2 16-2s10-2 16-5v17H0z' fill='%233f6d8c'/%3E%3Ccircle cx='16' cy='14' r='4' fill='%23c4a574'/%3E%3C/svg%3E">
+<title>DRAFT · 4192 River Road · Mount Bethel · Private spec preview</title>
+<meta name="description" content="DRAFTED / PRIVATE SPEC PREVIEW, not for distribution. 151 feet of Delaware River frontage on 2.62 acres, mid-renovation, sold as-is.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+html { scroll-padding-top: 72px; }
+:root { --ink:#142018; --paper:#f4f1ea; --gold:#c4a574; --band:#101612; --red:#b3261e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font-family: Outfit, sans-serif; line-height: 1.45; }
+img { width: 100%; display: block; }
+.draftbar { position: sticky; top: 0; z-index: 1000; background: var(--red); color: #fff; text-align: center;
+  font-size: 12px; letter-spacing: .14em; text-transform: uppercase; padding: 8px 12px; font-weight: 600; }
+.hero { position: relative; min-height: 92svh; background: #101612 center/cover no-repeat;
+  background-image: linear-gradient(160deg,#1d3a4a 0%,#2f5a52 45%,#16261f 100%); display: flex; align-items: flex-end; }
+.hero .veil { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,12,10,.9) 0%, rgba(8,12,10,.3) 55%, rgba(8,12,10,.12) 100%); }
+.hero .copy { position: relative; z-index: 1; padding: 28px 22px 36px; max-width: 760px; color: #f6f3ec; }
+.credit { position: absolute; top: 12px; right: 12px; z-index: 2; font-size: 12px; color: #fff; background: rgba(0,0,0,.6); padding: 5px 9px; letter-spacing: .04em; }
+.kicker { letter-spacing: .22em; text-transform: uppercase; font-size: 12px; color: #7a5f33; margin: 0 0 14px; }
+.hero .kicker, .darkwrap .kicker { color: var(--gold); }
+h1, h2 { font-family: "Libre Baskerville", serif; font-weight: 400; letter-spacing: -.02em; margin: 0; }
+h1 { font-size: clamp(38px, 8vw, 66px); line-height: 1.0; }
+.price { font-family: "Libre Baskerville", serif; font-size: clamp(28px, 5vw, 40px); margin: 18px 0 0; }
+.sub { font-size: 16px; color: #d9d3c6; margin-top: 8px; }
+.strip { background: var(--band); color: #f6f3ec; padding: 28px 22px 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+@media (min-width: 760px) { .strip { grid-template-columns: repeat(4, 1fr); padding-left: 40px; padding-right: 40px; } }
+.strip b { display: block; font-family: "Libre Baskerville", serif; font-size: 30px; font-weight: 400; }
+.strip span { display: block; color: var(--gold); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-top: 4px; }
+section { padding: 36px 22px; max-width: 860px; margin: 0 auto; }
+h2 { font-size: clamp(26px, 5vw, 38px); line-height: 1.15; margin-bottom: 14px; }
+p { font-size: 18px; margin: 0 0 12px; }
+figure { margin: 22px 0 0; }
+figure img { border-radius: 2px; }
+figcaption { font-size: 12px; color: #6f6a60; margin-top: 6px; }
+figcaption b { color: var(--red); font-weight: 600; }
+.duo { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 700px) { .duo { grid-template-columns: 1.4fr 1fr; } }
+.darkwrap { background: var(--band); color: #f6f3ec; }
+.darkwrap section { color: #f6f3ec; }
+.darkwrap figcaption { color: #a9a294; }
+.rows { margin-top: 18px; }
+.rows div { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid rgba(127,127,127,.3); padding: 12px 0; font-size: 16px; }
+.rows b { font-weight: 500; }
+.rows span { text-align: right; }
+@media (max-width: 480px) { .draftbar { position: static; } .rows div { flex-direction: column; gap: 2px; } .rows span { text-align: left; font-size: 15px; } }
+.caution { border-left: 4px solid var(--gold); background: rgba(196,165,116,.12); padding: 12px 14px; font-size: 15px; margin-top: 16px; }
+.mapbox { border: 1px solid rgba(196,165,116,.35); border-radius: 4px; overflow: hidden; margin-top: 18px; background: #0d130f; }
+.maphead { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 14px;
+  font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid rgba(244,241,234,.12); }
+.maphead button { font: inherit; font-size: 12px; letter-spacing: .1em; min-height: 32px; background: transparent; color: #f6f3ec; border: 1px solid rgba(196,165,116,.6); padding: 6px 10px; cursor: pointer; }
+.maphead button[aria-pressed="true"] { background: var(--gold); color: #142018; }
+.map { width: 100%; height: 58vh; min-height: 320px; max-height: 560px; background: #222; }
+.mapfoot { padding: 9px 14px; font-size: 12px; color: #a9a294; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.mapfoot a { color: var(--gold); text-decoration: none; }
+.nws img { width: 100%; display: block; background: #000; }
+.ph { width:100%; background: repeating-linear-gradient(45deg,#2a3a33 0 18px,#31443c 18px 36px); color:#e9e3d6; display:flex; align-items:center; justify-content:center; text-align:center; padding:16px; font-size:14px; letter-spacing:.06em; border-radius:2px; }
+.ph b { letter-spacing:.18em; text-transform:uppercase; font-size:12px; color: var(--gold); }
+.phnote { display:inline-block; margin-top:8px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; background: var(--red); color:#fff; padding:4px 8px; }
+.slot { border: 2px dashed var(--red); padding: 16px; margin-top: 18px; background: #fff7f5; }
+.slot .tag { display: inline-block; background: var(--red); color: #fff; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; margin-bottom: 10px; }
+.slot ol, .slot ul { margin: 6px 0 0 20px; padding: 0; font-size: 16px; }
+.slot li { margin-bottom: 6px; }
+.cta { text-align: left; }
+.cta a.call { display: inline-block; margin-top: 16px; background: var(--gold); color: #142018; text-decoration: none; padding: 16px 26px; font-weight: 600; letter-spacing: .04em; font-size: 18px; }
+.note { font-size: 12.5px; color: #6f6a60; padding: 10px 22px 40px; max-width: 860px; margin: 0 auto; }
+.src { font-size: 13px; color: #6f6a60; }
+.src a { color: inherit; }
+/* tap targets >= 24px */
+.mapfoot a, .src a { display: inline-block; min-height: 24px; padding: 3px 0; line-height: 18px; }
+.leaflet-control-attribution a { display: inline-block; min-height: 24px; padding: 4px 2px; line-height: 16px; }
+.leaflet-control-attribution { line-height: 24px; }
+.radarnow { margin-top: 10px; font-size: 14px; color: #d9d3c6; }
+</style>
+</head>
+<body>
+
+<div class="draftbar">Drafted · Private spec preview · Not for distribution · Not approved by the listing broker</div>
+
+<header class="hero">
+  <div class="veil"></div>
+  <span class="credit">Hero photo slot (river from the bank) · photo rights pending Yarrow's written OK</span>
+  <div class="copy">
+    <p class="kicker">Mount Bethel · Delaware River · 18343</p>
+    <h1>The river is the buy.<br>The finish is yours.</h1>
+    <p class="price">$449,900</p>
+    <p class="sub">151 feet of Delaware River frontage on 2.62 acres. A builder's project on the Delaware, sold as-is.</p>
+  </div>
+</header>
+
+<div class="strip">
+  <div><b>151 ft</b><span>Delaware River frontage</span></div>
+  <div><b>2.62</b><span>Acres</span></div>
+  <div><b>3 · 2</b><span>Bedrooms · full baths</span></div>
+  <div><b>≈2,800</b><span>Sq ft (approx., per plans)</span></div>
+  <div><b>$3,267</b><span>Taxes, 2026</span></div>
+  <div><b>$0</b><span>No HOA</span></div>
+  <div><b>1940</b><span>Year built</span></div>
+  <div><b>As-is</b><span>Mid-renovation</span></div>
+</div>
+
+<section>
+  <p class="kicker">The river</p>
+  <h2>151 feet of Delaware River frontage on 2.62 acres.</h2>
+  <p>4192 River Road sits on 151 feet of Delaware River frontage and 2.62 acres in Upper Mount Bethel Township, Pennsylvania. Across the Delaware: New Jersey. Wave whenever you like.</p>
+  <figure><div class="ph" style="aspect-ratio:3 / 2"><div><b>Photo slot</b><br>The Delaware from the bank (listing photo set, PMAR)<br><span class="phnote">Photo rights pending Yarrow's written OK</span></div></div></figure>
+</section>
+
+<div class="darkwrap">
+<section>
+  <p class="kicker">The house</p>
+  <h2>A builder's project on the Delaware.</h2>
+  <p>The house is a builder's project, sold as-is, mid-renovation. The listing describes it as opened up and expanded, with dramatic vaulted spaces, oversized window openings and a flexible layout. Existing plans and renderings are available, per the listing.</p>
+  <p>It is approx. 2,800 sq ft (per plans), with 3 bedrooms and 2 baths. No HOA. Annual taxes are $3,267. Bangor Area schools.</p>
+  <p>Unlike a finished home, the choices here are still open. Pick the finishes. Make it yours.</p>
+  <p><b>Call Yarrow.</b></p>
+  <div class="duo">
+    <figure><div class="ph" style="aspect-ratio:3 / 2"><div><b>Photo slot</b><br>Exterior, mid-renovation (listing photo set, PMAR)<br><span class="phnote">Photo rights pending Yarrow's written OK</span></div></div></figure>
+    <figure><div class="ph" style="aspect-ratio:3 / 4"><div><b>Photo slot</b><br>Opened-up interior, big window openings (listing photo set, PMAR)<br><span class="phnote">Photo rights pending Yarrow's written OK</span></div></div></figure>
+  </div>
+  <figure><div class="ph" style="aspect-ratio:16 / 9"><div><b>Photo slot</b><br>Renovation concept rendering, per listing plans. Concept only, not the finished home.<br><span class="phnote">Photo rights pending Yarrow's written OK</span></div></div></figure>
+</section>
+</div>
+
+<section>
+  <p class="kicker">The numbers that matter</p>
+  <h2>Low taxes, no HOA.</h2>
+  <div class="rows">
+    <div><b>List price</b><span>$449,900</span></div>
+    <div><b>Annual taxes</b><span>$3,267 (2026)</span></div>
+    <div><b>HOA</b><span>None</span></div>
+    <div><b>Lot</b><span>2.62 acres · wooded · sloped · waterfront</span></div>
+    <div><b>Size</b><span>approx. 2,800 sq ft (per plans)</span></div>
+    <div><b>Layout</b><span>3 bedrooms · 2 full baths · 3 stories</span></div>
+    <div><b>Basement</b><span>Full, daylight, walk-out</span></div>
+    <div><b>Parking</b><span>1-car attached garage · 4 open spaces</span></div>
+    <div><b>Systems</b><span>Well water · oil heat · cesspool · 200+ amp service</span></div>
+    <div><b>Condition</b><span>Under construction · sold as-is</span></div>
+    <div><b>Occupancy</b><span>Certificate of Occupancy required (per listing)</span></div>
+    <div><b>Schools</b><span>Bangor Area School District</span></div>
+    <div><b>Place</b><span>Upper Mount Bethel Twp · Northampton County</span></div>
+  </div>
+  <p class="caution">Sold as-is during renovation. A certificate of occupancy is required before the home can be occupied. Size: approx. 2,800 sq ft (per plans).</p>
+</section>
+
+<div class="darkwrap">
+<section>
+  <p class="kicker">See it from above</p>
+  <h2>The house, the lot, the river.</h2>
+  <p>Satellite view with the property pin. Switch to <em>Today from orbit</em> for NASA's daily true-color pass over the region.</p>
+  <div class="mapbox">
+    <div class="maphead">
+      <span>Satellite · 4192 River Road</span>
+      <span><button id="btn-esri" aria-pressed="true">Detail imagery</button> <button id="btn-gibs" aria-pressed="false">Today from orbit</button></span>
+    </div>
+    <div id="satmap" class="map" role="img" aria-label="Satellite map of 4192 River Road with a property pin"></div>
+    <div class="mapfoot">
+      <span id="satnote">Detail imagery: Esri World Imagery (composite, capture date varies). Pin: approximate, from the listing map data.</span>
+      <a href="https://www.google.com/maps/@40.892389,-75.076737,500m/data=!3m1!1e3" target="_blank" rel="noopener">Open in Google satellite →</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">The weather</p>
+  <h2>Live radar over the river.</h2>
+  <p>A showing is better when you can see what is coming down the valley.</p>
+  <div class="mapbox">
+    <div class="maphead"><span>Live radar · centered on the property</span><span id="radartime">loading…</span></div>
+    <div id="radarmap" class="map" role="img" aria-label="Animated live weather radar centered on 4192 River Road"></div>
+    <div class="mapfoot"><span>Radar: RainViewer (past ~2 hours, animated) · Base map: Esri</span>
+      <a href="https://forecast.weather.gov/MapClick.php?lat=40.8924&lon=-75.0767" target="_blank" rel="noopener">Mount Bethel 7-day forecast (NWS) →</a></div>
+  </div>
+  <div class="mapbox nws">
+    <div class="maphead"><span>NWS radar loop · Mount Holly (KDIX)</span><span>National Weather Service</span></div>
+    <img src="https://radar.weather.gov/ridge/standard/KDIX_loop.gif" alt="Live NWS KDIX radar loop covering the Delaware Valley" loading="lazy">
+  </div>
+  <p class="radarnow" id="radarnow">No radar colors at the pin means no precipitation right at the property.</p>
+</section>
+</div>
+
+
+<section>
+  <p class="kicker">What we checked, and when</p>
+  <h2>Active, Wednesday, December 9, 2026.</h2>
+  <div class="rows">
+    <div><b>Status</b><span>Active</span></div>
+    <div><b>List price</b><span>$449,900 as of December 9, 2026</span></div>
+    <div><b>MLS</b><span>PM-142461</span></div>
+  </div>
+  <p class="src">Sources, checked Dec 9, 2026, about 4:35 PM ET: <a href="https://www.pacrossroads.com/property/254-PM142461-4192-river-road-mount-bethel-PA-18343">pacrossroads.com listing page</a> and <a href="https://allofpocono.com/listing/PM-142461">allofpocono.com/listing/PM-142461</a> (PMAR data, "last updated December 9, 2026 at 4:35 PM"). Information deemed reliable but not guaranteed; verify independently.</p>
+</section>
+
+<div class="darkwrap">
+<section class="cta">
+  <p class="kicker">Private showing</p>
+  <h2>Stand on the bank. Then decide what the house becomes.</h2>
+  <p>Yarrow A. Wilkins, Broker/Owner, RE/MAX Crossroads. 815 Seven Bridge Road, East Stroudsburg, PA 18301. Office line.</p>
+  <a class="call" href="tel:5704248850">Call Yarrow · 570-424-8850</a>
+</section>
+</div>
+
+<p class="note"><b>DRAFTED / PRIVATE SPEC PREVIEW. Not for distribution.</b> Concept page only, not an official brokerage campaign and not approved by the listing broker. Listing courtesy of RE/MAX Crossroads. 4192 River Road, Mount Bethel, PA 18343 · Upper Mount Bethel Township · Northampton County · MLS PM-142461. Listed by Yarrow A. Wilkins, Broker/Owner, RE/MAX Crossroads, 815 Seven Bridge Road, East Stroudsburg, PA 18301. Office 570-424-8850. No listing photos are used on this draft; photo rights pending Yarrow's written OK. Listing photos and the plans remain with the listing office. Price and status as of December 9, 2026. Equal Housing Opportunity.</p>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+(function () {
+  var LAT = 40.892389, LON = -75.076737;
+  if (!window.L) {
+    document.getElementById('satmap').textContent = 'Map library did not load.';
+    document.getElementById('radarmap').textContent = 'Map library did not load.';
+    return;
+  }
+  var pinStyle = { radius: 10, color: '#e0b86f', weight: 3, fillColor: '#c4a574', fillOpacity: 0.25 };
+
+  // Satellite
+  var sat = L.map('satmap', { scrollWheelZoom: false }).setView([LAT, LON], 17);
+  var esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19, attribution: 'Tiles &copy; Esri &mdash; Esri, Maxar, Earthstar Geographics, GIS User Community'
+  }).addTo(sat);
+  var d = new Date(Date.now() - 24 * 3600 * 1000);
+  var day = d.toISOString().slice(0, 10);
+  var gibs = L.tileLayer('https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/' + day + '/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg', {
+    maxNativeZoom: 9, maxZoom: 12, attribution: 'NASA EOSDIS GIBS · NOAA-20 VIIRS true color · ' + day
+  });
+  L.circleMarker([LAT, LON], pinStyle).addTo(sat).bindTooltip('4192 River Road (approximate)', { direction: 'top', permanent: true });
+  var bE = document.getElementById('btn-esri'), bG = document.getElementById('btn-gibs'), note = document.getElementById('satnote');
+  function show(which) {
+    if (which === 'gibs') { sat.removeLayer(esri); gibs.addTo(sat); sat.setView([LAT, LON], 8);
+      note.textContent = 'Today from orbit: NASA GIBS NOAA-20 VIIRS daily true color, ' + day + ' (about 375 m per pixel; shows clouds and season, not the house).'; }
+    else { sat.removeLayer(gibs); esri.addTo(sat); sat.setView([LAT, LON], 17);
+      note.textContent = 'Detail imagery: Esri World Imagery (composite, capture date varies). Pin: approximate, from the listing map data.'; }
+    bE.setAttribute('aria-pressed', which !== 'gibs'); bG.setAttribute('aria-pressed', which === 'gibs');
+  }
+  bE.onclick = function () { show('esri'); };
+  bG.onclick = function () { show('gibs'); };
+
+  // Radar
+  var rm = L.map('radarmap', { scrollWheelZoom: false }).setView([LAT, LON], 7);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 12, attribution: 'Base &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
+  }).addTo(rm);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 12, zIndex: 8
+  }).addTo(rm);
+  L.circleMarker([LAT, LON], pinStyle).addTo(rm).bindTooltip('4192 River Road', { direction: 'top' });
+  var label = document.getElementById('radartime');
+  fetch('https://api.rainviewer.com/public/weather-maps.json').then(function (r) { return r.json(); }).then(function (data) {
+    var frames = (data.radar && data.radar.past) || [];
+    if (!frames.length) { label.textContent = 'radar unavailable'; return; }
+    var layers = frames.map(function (f) {
+      return L.tileLayer(data.host + f.path + '/256/{z}/{x}/{y}/2/1_1.png', { opacity: 0, maxNativeZoom: 7, maxZoom: 12, zIndex: 5 });
+    });
+    layers.forEach(function (l) { l.addTo(rm); });
+    var i = frames.length - 1;
+    function step() {
+      layers.forEach(function (l, k) { l.setOpacity(k === i ? 0.75 : 0); });
+      var t = new Date(frames[i].time * 1000);
+      label.textContent = t.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+      i = (i + 1) % frames.length;
+    }
+    step(); setInterval(step, 700);
+  }).catch(function () { label.textContent = 'radar unavailable'; });
+})();
+</script>
+</body>
+</html>
